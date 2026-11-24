@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de citas con clientes</title>
+    <script type="module" src="validar.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #eef2f7;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .contenedor {
+            position: relative;
+            max-width: 650px;
+            margin: 30px auto;
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #243b53;
+            margin-bottom: 10px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #627d98;
+            margin-bottom: 30px;
+        }
+
+        .grupo {
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            color: #334e68;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #bcccdc;
+            border-radius: 6px;
+            font-size: 15px;
+            background-color: #f8fafc;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #2680c2;
+        }
+
+        .dias {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            padding: 15px;
+            background-color: #f8fafc;
+            border: 1px solid #bcccdc;
+            border-radius: 6px;
+        }
+
+        .dias label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: normal;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .dias input {
+            accent-color: #2680c2;
+        }
+
+        .botones {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 13px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .enviar {
+            background-color: #2680c2;
+            color: white;
+        }
+
+        .enviar:hover {
+            background-color: #186faf;
+        }
+
+        .limpiar {
+            background-color: #d9e2ec;
+            color: #334e68;
+        }
+
+        .limpiar:hover {
+            background-color: #bcccdc;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #829ab1;
+            font-size: 13px;
+        }
+
+        @media (max-width: 500px) {
+            .contenedor {
+                padding: 22px;
+            }
+
+            .botones {
+                flex-direction: column;
+            }
+        }
+
+        .imagen-esquina {
+            position:absolute;
+            top: 50;
+            left: 50;
+            width: 50px;
+            height: 50px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .imagen-esquina img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            display: block;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="contenedor">
+        <div class="imagen-esquina">
+            <p>Clientes:</p>
+            <img src="imagen.png" alt="Imagen de clientes">
+        </div>
+
+        <h1>Gestión de citas</h1>
+        <p class="descripcion">
+            <span>Datos del mes actual</span><br>
+            <span>Número de citas del mes actual: </span><span>0</span><span></span>
+            Coste: <span>0</span>
+        </p>
+
+        <p class="descripcion">
+            Formulario de planificación de citas con clientes
+        </p>
+
+        <form action="citas.html" method="get">
+
+            <div class="grupo">
+                <label for="codigo">
+                    Código de cliente:
+                </label>
+
+                <input type="text" id="codigo" name="codigo" placeholder="Introduce el código del cliente">
+            </div>
+
+            <div class="grupo">
+                <label for="contacto">
+                    Persona de contacto:
+                </label>
+
+                <input type="text" id="contacto" name="contacto" placeholder="Nombre de la persona de contacto">
+            </div>
+
+            <div class="grupo">
+                <label for="fechaLimite">
+                    Fecha límite:
+                </label>
+
+                <input type="text" id="fechaLimite" name="fecha" placeholder="Ejemplo: 2026-11-17">
+            </div>
+
+            <div class="grupo">
+                <label for="mes">
+                    Mes de la cita:
+                </label>
+
+                <select id="mes" name="mes">
+                    <option value="">Selecciona un mes</option>
+                    <option value="enero">Enero</option>
+                    <option value="febrero">Febrero</option>
+                    <option value="marzo">Marzo</option>
+                    <option value="abril">Abril</option>
+                    <option value="mayo">Mayo</option>
+                    <option value="junio">Junio</option>
+                    <option value="julio">Julio</option>
+                    <option value="agosto">Agosto</option>
+                    <option value="septiembre">Septiembre</option>
+                    <option value="octubre">Octubre</option>
+                    <option value="noviembre">Noviembre</option>
+                    <option value="diciembre">Diciembre</option>
+
+                </select>
+            </div>
+
+            <div class="grupo">
+
+                <label>Día de la semana:</label>
+
+                <div class="dias">
+
+                    <label>
+                        <input type="checkbox" name="dia" value="lunes">
+                        Lunes
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="dia" value="martes">
+                        Martes
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="dia" value="miercoles">
+                        Miércoles
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="dia" value="jueves">
+                        Jueves
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="dia" value="viernes">
+                        Viernes
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="dia" value="fin-de-semana">
+                        Fin de semana
+                    </label>
+
+                </div>
+
+            </div>
+            <div class="grupo">
+                <label for="numeroHoras">
+                    Numero de horas:
+                </label>
+
+                <input type="text" id="numeroHoras" name="numeroHoras" placeholder="Introduce el número de horas">
+            </div>
+
+            <div class="botones">
+
+                <button type="submit" class="enviar">
+                    Enviar
+                </button>
+
+                <button type="reset" class="limpiar">
+                    Limpiar
+                </button>
+
+            </div>
+
+        </form>
+
+        <footer>
+            Sistema de gestión de citas para desarrolladores
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
