@@ -1,15 +1,16 @@
 onload=()=>{
     document.getElementsByClassName("enviar")[0].addEventListener("click", validar);
     document.getElementsByClassName("limpiar")[0].addEventListener("click", limpiarErrores);
+    document.getElementsByClassName("enviar")[0].setAttribute("type", "button");
+
 }
 function validar() {
     limpiarErrores();
 
     let errores=false;
-    document.getElementsByClassName("enviar")[0].setAttribute("type", "button");
     
     let cajaNumeroHoras=document.getElementById("numeroHoras");
-    if (cajaNumeroHoras.value=""||isNaN(cajaNumeroHoras.value)|| cajaNumeroHoras.value<1||cajaNumeroHoras.value>10) {
+    if (cajaNumeroHoras.value==""||isNaN(cajaNumeroHoras.value)|| cajaNumeroHoras.value<1||cajaNumeroHoras.value>10) {
         errores=true;
 
         cajaNumeroHoras.insertAdjacentHTML("afterend", "<p class='error' style='color:red;'>ERROR</p>");
