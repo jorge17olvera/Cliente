@@ -3,12 +3,15 @@ onload=()=>{
     document.getElementsByClassName("limpiar")[0].addEventListener("click", limpiarErrores);
 }
 function validar() {
+    limpiarErrores();
+
     let errores=false;
     document.getElementsByClassName("enviar")[0].setAttribute("type", "button");
     
     let cajaNumeroHoras=document.getElementById("numeroHoras");
     if (cajaNumeroHoras.value=""||isNaN(cajaNumeroHoras.value)|| cajaNumeroHoras.value<1||cajaNumeroHoras.value>10) {
         errores=true;
+
         cajaNumeroHoras.insertAdjacentHTML("afterend", "<p class='error' style='color:red;'>ERROR</p>");
     }
 
@@ -34,6 +37,13 @@ function validar() {
         cajaContacto.insertAdjacentHTML("afterend", "<p class='error' style='color:red;'>ERROR</p>");
     }
 
+    let cajaFecha=document.getElementById("fechaLimite");
+    let patronFecha = /^\d{4}\/\d{2}\/\d{2}$/;
+    if (!patronFecha.test(cajaFecha.value) || noEsFechaValida(cajaFecha.value) || noEsMayor5MesSiguiente(cajaFecha.value)) {
+        errores=true;
+        cajaFecha.insertAdjacentHTML("afterend", "<p class='error' style='color:red;'>ERROR</p>");
+    }
+
 
     if (!errores) {
         document.forms[0].submit();
@@ -42,5 +52,35 @@ function validar() {
 }
 
 function limpiarErrores() {
-    document.getElementsByClassName("error").textContent="";
+    let listaErrores=[...document.getElementsByClassName("error")];
+    listaErrores.forEach(error=>error.remove());
+}
+
+function noEsFechaValida(textoFecha) {
+            var dia = textoFecha.split("/")[2];
+            var mes = textoFecha.split("/")[1];
+            var year = textoFecha.split("/")[0];
+            var fecha = new Date(year, mes - 1, dia);
+            if (fecha.getFullYear() != year ||
+                fecha.getMonth() != mes - 1 ||
+                fecha.getDate() != dia) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+
+function noEsMayor5MesSiguiente(textoFecha) {
+    var dia = textoFecha.split("/")[2];
+    var mes = textoFecha.split("/")[1];
+    var year = textoFecha.split("/")[0];
+    var fecha = new Date(year, mes - 1, dia);
+
+    let hoy=new Date();
+    let mesSiguiente5=new Date(hoy.getFullYear(), hoy.getMonth()+1, 5);
+    if (fecha>mesSiguiente5||fecha<hoy) {
+        return true;
+    } else {
+        return false;
+    }
 }
