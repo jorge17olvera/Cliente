@@ -1,10 +1,8 @@
 onload=()=>{
     document.getElementsByClassName("enviar")[0].addEventListener("click", validar);
-    document.getElementsByClassName("limpiar")[0].addEventListener("click", limpiarErrores);
-    document.getElementsByClassName("enviar")[0].setAttribute("type", "button");
 
 }
-function validar() {
+function validar(evento) {
     limpiarErrores();
 
     let errores=false;
@@ -12,19 +10,24 @@ function validar() {
     let cajaNumeroHoras=document.getElementById("numeroHoras");
     if (cajaNumeroHoras.value==""||isNaN(cajaNumeroHoras.value)|| cajaNumeroHoras.value<1||cajaNumeroHoras.value>10) {
         errores=true;
-
         cajaNumeroHoras.insertAdjacentHTML("afterend", "<p class='error' style='color:red;'>ERROR</p>");
     }
 
-    let lunes=document.getElementsByName("dia")[0];
-    let martes=document.getElementsByName("dia")[1];
-    let mier=document.getElementsByName("dia")[2];
-    let juev=document.getElementsByName("dia")[3];
-    let vie=document.getElementsByName("dia")[4];
-    let finde=document.getElementsByName("dia")[5];
+    let listaDias=[...document.getElementsByName("dia")];
+
+    let contadorDiasSeleccionados=0;
+    let findeSeleccionado=false;
+
+    listaDias.forEach(dia=>{
+        if (dia.checked) {
+            contadorDiasSeleccionados++;
+            if (dia.value=="fin-de-semana") {
+                findeSeleccionado=true;
+            }
+        }
+    })
     
-    if ((!lunes.checked && !martes.checked && !mier.checked && !juev.checked && !vie.checked && !finde.checked) || 
-        ((lunes.checked || martes.checked || mier.checked || juev.checked || vie.checked) && finde.checked)) {
+    if (contadorDiasSeleccionados==0 || (findeSeleccionado && contadorDiasSeleccionados>1)) {
         errores=true;
         document.getElementsByClassName("dias")[0].insertAdjacentHTML("afterend", "<p class='error' style='color:red;'>ERROR</p>");
     }
@@ -46,8 +49,8 @@ function validar() {
     }
 
 
-    if (!errores) {
-        document.forms[0].submit();
+    if (errores) {
+        evento.preventDefault();
     }
 
 }
@@ -58,10 +61,10 @@ function limpiarErrores() {
 }
 
 function noEsFechaValida(textoFecha) {
-            var dia = textoFecha.split("/")[2];
-            var mes = textoFecha.split("/")[1];
-            var year = textoFecha.split("/")[0];
-            var fecha = new Date(year, mes - 1, dia);
+            let dia = textoFecha.split("/")[2];
+            let mes = textoFecha.split("/")[1];
+            let year = textoFecha.split("/")[0];
+            let fecha = new Date(year, mes - 1, dia);
             if (fecha.getFullYear() != year ||
                 fecha.getMonth() != mes - 1 ||
                 fecha.getDate() != dia) {
@@ -72,10 +75,10 @@ function noEsFechaValida(textoFecha) {
         }
 
 function noEsMayor5MesSiguiente(textoFecha) {
-    var dia = textoFecha.split("/")[2];
-    var mes = textoFecha.split("/")[1];
-    var year = textoFecha.split("/")[0];
-    var fecha = new Date(year, mes - 1, dia);
+    let dia = textoFecha.split("/")[2];
+    let mes = textoFecha.split("/")[1];
+    let year = textoFecha.split("/")[0];
+    let fecha = new Date(year, mes - 1, dia);
 
     let hoy=new Date();
     let mesSiguiente5=new Date(hoy.getFullYear(), hoy.getMonth()+1, 5);
