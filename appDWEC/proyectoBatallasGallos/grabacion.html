@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        var listaCanciones = [
+            {
+                "id": 1,
+                "nombre": "Blinding Lights - The Weeknd",
+                "url": "https://www.youtube.com/results?search_query=The+Weeknd+Blinding+Lights"
+            },
+            {
+                "id": 2,
+                "nombre": "Shape of You - Ed Sheeran",
+                "url": "https://www.youtube.com/results?search_query=Ed+Sheeran+Shape+of+You"
+            },
+            {
+                "id": 3,
+                "nombre": "Despacito - Luis Fonsi ft. Daddy Yankee",
+                "url": "https://www.youtube.com/results?search_query=Luis+Fonsi+Despacito"
+            },
+            {
+                "id": 4,
+                "nombre": "Bad Guy - Billie Eilish",
+                "url": "https://www.youtube.com/results?search_query=Billie+Eilish+Bad+Guy"
+            },
+            {
+                "id": 5,
+                "nombre": "Levitating - Dua Lipa",
+                "url": "https://www.youtube.com/results?search_query=Dua+Lipa+Levitating"
+            },
+            {
+                "id": 6,
+                "nombre": "Dance Monkey - Tones and I",
+                "url": "https://www.youtube.com/results?search_query=Tones+and+I+Dance+Monkey"
+            },
+            {
+                "id": 7,
+                "nombre": "Believer - Imagine Dragons",
+                "url": "https://www.youtube.com/results?search_query=Imagine+Dragons+Believer"
+            },
+            {
+                "id": 8,
+                "nombre": "Perfect - Ed Sheeran",
+                "url": "https://www.youtube.com/results?search_query=Ed+Sheeran+Perfect"
+            },
+            {
+                "id": 9,
+                "nombre": "Havana - Camila Cabello",
+                "url": "https://www.youtube.com/results?search_query=Camila+Cabello+Havana"
+            },
+            {
+                "id": 10,
+                "nombre": "Uptown Funk - Bruno Mars",
+                "url": "https://www.youtube.com/results?search_query=Bruno+Mars+Uptown+Funk"
+            },
+            {
+                "id": 11,
+                "nombre": "Rolling in the Deep - Adele",
+                "url": "https://www.youtube.com/results?search_query=Adele+Rolling+in+the+Deep"
+            },
+            {
+                "id": 12,
+                "nombre": "Starboy - The Weeknd",
+                "url": "https://www.youtube.com/results?search_query=The+Weeknd+Starboy"
+            },
+            {
+                "id": 13,
+                "nombre": "Someone Like You - Adele",
+                "url": "https://www.youtube.com/results?search_query=Adele+Someone+Like+You"
+            },
+            {
+                "id": 14,
+                "nombre": "Viva La Vida - Coldplay",
+                "url": "https://www.youtube.com/results?search_query=Coldplay+Viva+La+Vida"
+            },
+            {
+                "id": 15,
+                "nombre": "Counting Stars - OneRepublic",
+                "url": "https://www.youtube.com/results?search_query=OneRepublic+Counting+Stars"
+            },
+            {
+                "id": 16,
+                "nombre": "Shallow - Lady Gaga",
+                "url": "https://www.youtube.com/results?search_query=Lady+Gaga+Shallow"
+            },
+            {
+                "id": 17,
+                "nombre": "Flowers - Miley Cyrus",
+                "url": "https://www.youtube.com/results?search_query=Miley+Cyrus+Flowers"
+            },
+            {
+                "id": 18,
+                "nombre": "Tacones Rojos - Sebastián Yatra",
+                "url": "https://www.youtube.com/results?search_query=Sebastian+Yatra+Tacones+Rojos"
+            },
+            {
+                "id": 19,
+                "nombre": "La Bachata - Manuel Turizo",
+                "url": "https://www.youtube.com/results?search_query=Manuel+Turizo+La+Bachata"
+            },
+            {
+                "id": 20,
+                "nombre": "Tití Me Preguntó - Bad Bunny",
+                "url": "https://www.youtube.com/results?search_query=Bad+Bunny+Titi+Me+Pregunto"
+            }
+        ];
+        onload = () => {
+            rellenarSelect(listaCanciones);
+            document.getElementById("btnGrabar").addEventListener("click", grabar);
+        }
+
+        function limpiarErrores() {
+            [...document.getElementsByClassName("error")].forEach(error => error.remove())
+        }
+
+        function grabar() {
+            limpiarErrores();
+            let todoOk = true;
+
+            let cajaPalabras = document.getElementById("palabras");
+            if (cajaPalabras.value == "") {
+                todoOk = false;
+            } else {
+                sessionStorage.setItem("Palabras", cajaPalabras.value);
+            }
+
+            let cantantes = [...document.getElementsByName("cantantes")];
+            let nombreCantante = "";
+            cantantes.forEach(cantante => {
+                if (cantante.checked) {
+                    nombreCantante = cantante.value;
+                }
+            });
+            if (nombreCantante != "") {
+                sessionStorage.setItem("Gallo", cantante.value);
+            } else { todoOk = false; }
+
+            let base = document.getElementById("base");
+            if (base.value == "Escoge una opcion") { todoOk = false; }
+
+
+            let cancionBuscada = listaCanciones.find(cancion => cancion.id == base.value)
+
+            let listaGrabaciones = [];
+
+            if (localStorage.getItem("listaGrabaciones")) {
+                listaGrabaciones = JSON.parse(localStorage.getItem("listaGrabaciones"))
+            }
+
+            let posicionGrabacion= listaGrabaciones.find(grabacion=>grabacion.gallo==nombreCantante && grabacion.cancion.id==base.value);
+
+            if (posicionGrabacion!=-1) {
+                listaGrabaciones[posicionGrabacion].palabras=palabras;
+            } else {
+                listaGrabaciones.push({
+                    "cancion": cancion,
+                    "gallo": nombreGallo,
+                    "palabras": palabras
+                })
+                localStorage.setItem("listaGrabaciones", JSON.stringify(listaGrabaciones))
+
+            }
+            if (todoOk) {
+                document.forms[0].submit();
+
+            } else {
+                document.body.insertAdjacentHTML("afterend", "<p class='error' style='color: red;'>Rellena todos los campos</p>");
+            }
+
+
+        }
+
+        function rellenarSelect(lista) {
+            lista.forEach(cancion => {
+                let opcion = document.createElement("option");
+                opcion.textContent = cancion.nombre;
+                opcion.setAttribute("value", cancion.id);
+                document.getElementById("base").appendChild(opcion);
+            });
+        }
+    </script>
+</head>
+
+<body>
+    <form action="reproductor.html">
+        <select id="base">
+            <option disabled selected>Escoge una opcion</option>
+        </select><br>
+        Palabras: <input type="text" id="palabras"><br>
+        Gallos: <br>
+        Gallo 1: <input type="radio" name="cantantes" value="juan">
+        Gallo 2: <input type="radio" name="cantantes" value="jose">
+        Gallo 3: <input type="radio" name="cantantes" value="jaime">
+        Gallo 4: <input type="radio" name="cantantes" value="jorge">
+        Gallo 5: <input type="radio" name="cantantes" value="jeronimo"><br>
+
+        <button type="button" id="btnGrabar">Grabar</button>
+        <button type="reset" id="btnLimpiar">Limpiar</button>
+    </form>
+</body>
+
+</html>
