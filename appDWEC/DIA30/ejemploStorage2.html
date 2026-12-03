@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      onload = () => {
+        document
+          .getElementById("btnGuardar")
+          .addEventListener("click", guardarCita);
+        document
+          .getElementById("btnCambiar")
+          .addEventListener("click", cambiarCita);
+        document
+          .getElementById("btnBorrar")
+          .addEventListener("click", borrarCita);
+      };
+      function guardarCita() {
+        //recuperar datos de la cita
+        let nombreCita = document.getElementById("nombre").value.trim();
+        let descripcionCita = document.getElementById("descripcion").value.trim();
+        let diaCita = document.getElementById("dia").value.trim();
+        let horaCita = document.getElementById("hora").value.trim();
+
+        //recuperar las citas guardadas
+        let listaCitas = [];
+        if (sessionStorage.getItem("citas")){
+            listaCitas=JSON.parse(sessionStorage.getItem("citas"))
+        } 
+
+        //si ya existe la cita mostrar mensaje
+        let citaBuscada=listaCitas.find((cita)=>cita.dia == diaCita && cita.hora == horaCita && cita.nombre == nombreCita);
+        if (citaBuscada) {
+            alert("YA esta")
+        } else {
+        //sino existe guarda la cita con el resto de citas
+            listaCitas.push({
+                "nombre":nombreCita,
+                "descripcion":descripcionCita,
+                "dia":diaCita,
+                "hora":horaCita
+            })
+            alert("Cita guardada");
+            sessionStorage.setItem("citas",JSON.stringify(listaCitas));
+        }
+      }
+      function cambiarCita() {
+        //recuperar datos de la cita
+        let nombreCita = document.getElementById("nombre").value.trim();
+        let descripcionCita = document.getElementById("descripcion").value.trim();
+        let diaCita = document.getElementById("dia").value.trim();
+        let horaCita = document.getElementById("hora").value.trim();
+
+        //recuperar citas guardadas
+        let listaCitas = [];
+        if (sessionStorage.getItem("citas")){
+            listaCitas=JSON.parse(sessionStorage.getItem("citas"))
+        } 
+
+        //si la cita existe se cambia el campo descripcion
+        let posicionBuscada=listaCitas.findIndex((cita)=>cita.dia == diaCita && cita.hora == horaCita && cita.nombre == nombreCita);
+        if (posicionBuscada!=-1) {
+            listaCitas[posicionBuscada].descripcion = descripcionCita;
+            sessionStorage.setItem("citas",JSON.stringify(listaCitas));
+            alert("Cita cambiada");
+        } else {
+        //si la cita no existe se muestra el mensaje
+            alert("ESA CITA NO EXISTE");
+        }
+      }
+      function borrarCita() {
+        //recuperar datos de la cita
+        let nombreCita = document.getElementById("nombre").value.trim();
+        let descripcionCita = document.getElementById("descripcion").value.trim();
+        let diaCita = document.getElementById("dia").value.trim();
+        let horaCita = document.getElementById("hora").value.trim();
+
+        // recuperar las citas guardadas
+        let listaCitas = [];
+        if (sessionStorage.getItem("citas")){
+            listaCitas=JSON.parse(sessionStorage.getItem("citas"))
+        } 
+
+        //si la cita existe se elimina 
+        let posicionBuscada=listaCitas.findIndex((cita)=>cita.dia == diaCita && cita.hora == horaCita && cita.nombre == nombreCita);
+        if (posicionBuscada!=-1) {
+            listaCitas.splice(posicionBuscada,1)
+            sessionStorage.setItem("citas",JSON.stringify(listaCitas));
+        } else {
+        //si la cita no existe se muestra un mensaje
+            alert("no existe esa cita");
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a href="ejemploStorageVer.html">Ver citas</a>
+    <form>
+      <span>Nombre paciente:</span><input type="text" id="nombre" /><br />
+      <span>Descripcion cita:</span><input type="text" id="descripcion" /><br />
+      <span>Dia:</span
+      ><select id="dia">
+        <option value="0">Escoge un dia</option>
+        <option>Lunes</option>
+        <option>Vierns</option>
+      </select>
+      <br />
+      <span>Hora:</span
+      ><select id="hora">
+        <option value="0">Escoge una hora</option>
+        <option>8</option>
+        <option>20</option>
+      </select>
+      <br />
+      <button type="button" id="btnGuardar">Guardar cita</button>
+      <button type="button" id="btnCambiar">Cambiar cita</button>
+      <button type="button" id="btnBorrar">Borrar cita</button>
+    </form>
+  </body>
+</html>

@@ -56,7 +56,7 @@ function validar(evento) {
 
     if (errores) {
         evento.preventDefault();
-    } else {
+    } else {//localStorage
         let listaCitas = [];
         if (localStorage.getItem("listaCitas")) {
             listaCitas = JSON.parse(localStorage.getItem("listaCitas"));

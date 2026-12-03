@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script>
+      const numbers = [65, 44, 12, 4];
+      const newArr = numbers.map(myFunction);
+    console.log(numbers);
+    console.log(newArr);
+
+
+      function myFunction(num) {
+        if (num > 60) return "mucho";
+        if (num > 30 && num < 60) return "suficiente";
+        if (num < 30 && num > 5) return "poco";
+        if (num < 5) return "nada";
+      }
+    </script>
+  </head>
+  <body></body>
+</html>

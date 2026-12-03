@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery.min.js"></script>
+    <script>
+        $(document).ready(()=>{
+            crearTabla();
+            crearBotonYCaja();
+        });
+        function crearBotonYCaja(){
+            $("<button type='button'>Pulsame</button>")
+                .prependTo(document.body)
+                .click(()=>{
+                    let dato=$("input").val();
+                    $(`td:eq(dato-1)`).css({"background-color":"red"})
+                    //$(`td:contains(${dato})`).css({"background-color":"red"})
+                    $('td').filter((indice,elemento)=>$(elemento).text()==dato).css({"background-color":"red"})
+                });
+            $("<input id='dato'>").prependTo(document.body); 
+            $("<button type='button'>Comprobar Linea</button>")
+                .prependTo(document.body)
+                .click(()=>{ 
+                    $("tr").each((indice,elemento)=>{
+                        console.log($(elemento).children('td[style*="background-color: red"]').length);
+                        if ($(elemento).children('td[style*="background-color: red"]').length==10){
+                            alert("Linea")
+                        }
+                    })                 
+                });           
+        }
+        function crearTabla(){
+            let $tabla=$("<table></table>").appendTo(document.body);
+            for(let i=0;i<10;i++){
+                let $fila=$("<tr></tr>").appendTo($tabla);
+                for(let j=0;j<10;j++){
+                    $("<td></td>").appendTo($fila).text((i*10+j)+1);
+                }
+            }
+
+            /*$([0,1,2,3,4,5,6,7,8,9]).each((posicion,elemento)=>{
+                let $fila=$("<tr></tr>").appendTo($tabla);
+                $([0,1,2,3,4,5,6,7,8,9]).each((posicion2,elemento2)=>{
+                    $("<td></td>").appendTo($fila).text((elemento*10+elemento2));
+                })    
+            });*/
+            $("tr:odd td:even").css({"background-color":"green"})
+            $("tr:even td:odd").css({"background-color":"green"})
+        }
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

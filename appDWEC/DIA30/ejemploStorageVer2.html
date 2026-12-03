@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let camposAPintar=["nombre","descripcion","dia","hora"];
+        onload = pintarCitas;
+        function pintarCitas(){
+            //recuperar las citas existentes
+            let listaCitas=[];
+            if (sessionStorage.getItem("citas")){
+                listaCitas = JSON.parse(sessionStorage.getItem("citas"));
+            }
+
+            let tbody = document.getElementsByTagName("tbody")[0];
+            
+            //para cada cita añadir una fila a la tabla con los datos
+            listaCitas.forEach(cita=>{
+                let tr= document.createElement("tr");
+                tbody.appendChild(tr);
+                camposAPintar.forEach(campo=>{
+                    let td = document.createElement("td");
+                    td.insertAdjacentText("beforeend",cita[campo])
+                    tr.appendChild(td)
+                });
+            })
+        }
+    </script>
+</head>
+<body>
+    <table>
+        <thead>
+            <th>Nombre</th>
+            <th>Descripcion</th>
+            <th>Dia</th>
+            <th>Hora</th>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+</body>
+</html>
