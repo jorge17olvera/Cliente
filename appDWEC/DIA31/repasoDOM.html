@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prácticas de JavaScript: Laboratorio DOM</title>
+  <style>
+    :root {
+      --navy: #172554;
+      --blue: #3157d5;
+      --pale: #eef2ff;
+      --ink: #1d2939;
+      --muted: #667085;
+      --line: #d9e0ec;
+      --paper: #f5f7fb;
+      --white: #fff;
+      --green: #18794e;
+      --orange: #a15c07;
+      --red: #b42318;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 34px max(22px, calc((100% - 1180px)/2));
+      background: var(--navy);
+      color: var(--white);
+    }
+    header h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+    header p { max-width: 850px; margin: 0; color: #dce5ff; }
+    main { max-width: 1180px; margin: 26px auto; padding: 0 20px 60px; }
+    .intro, .layout { display: grid; gap: 18px; }
+    .intro { grid-template-columns: 1.4fr 1fr; margin-bottom: 20px; }
+    .layout { grid-template-columns: minmax(0, 1.45fr) minmax(310px, .85fr); align-items: start; }
+    .panel, .card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 3px 14px #1725540a;
+    }
+    h2, h3 { line-height: 1.25; }
+    .panel h2, .card h2 { margin: 0 0 12px; }
+    .muted { color: var(--muted); }
+    .tag {
+      display: inline-block; padding: 3px 9px; margin: 2px;
+      border-radius: 999px; background: var(--pale); color: #2847ae;
+      font-size: .78rem; font-weight: 700;
+    }
+    .workspace { display: grid; gap: 16px; }
+    .section-heading {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 12px;
+    }
+    .section-heading h2 { margin: 0; font-size: 1.2rem; }
+    .demo-area { padding: 15px; border: 1px dashed #b9c5dc; border-radius: 11px; background: #fbfcff; }
+    .hero-title { margin: 0 0 8px; font-size: 1.7rem; }
+    .hero-copy { margin: 0; color: #536078; }
+    .profile { display: flex; gap: 13px; align-items: center; }
+    .avatar {
+      display: grid; place-items: center; width: 58px; height: 58px;
+      border-radius: 50%; background: #e8edff; font-size: 1.8rem;
+    }
+    .profile h3 { margin: 0 0 3px; }
+    .profile p { margin: 0; }
+    .status { display: inline-block; padding: 3px 9px; border-radius: 99px; background: #fff3d6; color: #865500; font-size: .85rem; }
+    ul { padding-left: 23px; }
+    #lista-tareas li, #lista-compras li { padding: 5px 2px; }
+    .product-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .product {
+      min-width: 0; border: 1px solid var(--line); border-radius: 11px;
+      padding: 12px; background: #fff;
+    }
+    .product .emoji { font-size: 2rem; }
+    .product h3 { margin: 5px 0; font-size: 1rem; }
+    .product p { margin: 4px 0; }
+    .price { color: var(--green); font-weight: 750; }
+    .gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .gallery-item {
+      display: grid; place-items: center; min-height: 82px;
+      border: 1px solid var(--line); border-radius: 10px;
+      background: #f7f8fc; font-size: 2rem;
+    }
+    .gallery-item img { max-width: 100%; max-height: 70px; object-fit: contain; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    button, input, select, textarea { font: inherit; }
+    button {
+      padding: 8px 12px; border: 1px solid #cbd4e4; border-radius: 8px;
+      background: #fff; color: var(--ink); cursor: pointer;
+    }
+    button:hover { border-color: var(--blue); background: var(--pale); }
+    input, select, textarea {
+      max-width: 100%; padding: 8px 10px; border: 1px solid #cbd4e4; border-radius: 8px;
+      background: #fff; color: var(--ink);
+    }
+    textarea { width: 100%; min-height: 75px; resize: vertical; }
+    label { display: inline-block; margin: 5px 10px 5px 0; }
+    fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 12px 0; }
+    legend { padding: 0 6px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 9px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { background: #f0f3fa; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 99px; background: #e8f6ee; color: #17613e; font-size: .8rem; }
+    .notice { padding: 11px 13px; border-left: 4px solid #e0a126; border-radius: 7px; background: #fff8e8; }
+    .empty-zone { min-height: 95px; }
+    .challenge-list { display: grid; gap: 10px; }
+    details.exercise { border: 1px solid var(--line); border-radius: 11px; padding: 11px 12px; background: #fff; }
+    details.exercise summary { cursor: pointer; font-weight: 700; }
+    details.exercise p { margin: 9px 0 2px; }
+    .level { display: inline-block; margin-right: 5px; font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; }
+    .easy { color: var(--green); } .medium { color: var(--orange); } .hard { color: var(--red); }
+    code { padding: 2px 5px; border-radius: 5px; background: #eef1f7; font-size: .9em; }
+    footer { padding: 20px; color: var(--muted); text-align: center; }
+
+    .desaparecer{
+      display: none;
+    }
+
+    @media (max-width: 850px) { .intro, .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .product-grid { grid-template-columns: repeat(2, 1fr); } .gallery { grid-template-columns: repeat(3, 1fr); } }
+  </style>
+  <script src="repaso.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Laboratorio DOM</h1>
+    <p>Prácticas de JavaScript para manipular el Document Object Model. La página contiene los elementos HTML y los estilos iniciales; todas las interacciones y funcionalidades deben programarse desde cero.</p>
+  </header>
+
+  <main>
+    <section class="intro">
+      <article class="panel">
+        <h2>Material de trabajo</h2>
+        <p>Utiliza esta página como escenario para practicar selección, modificación, creación y eliminación de nodos, así como la gestión de eventos.</p>
+        <span class="tag">Selectores</span><span class="tag">Propiedades</span><span class="tag">Atributos</span>
+        <span class="tag">classList</span><span class="tag">createElement</span><span class="tag">Eventos</span>
+        <span class="tag">Formularios</span><span class="tag">DOM avanzado</span>
+      </article>
+      <article class="panel">
+        <h2>Instrucciones</h2>
+        <ol>
+          <li>Guarda este archivo en tu ordenador.</li>
+          <li>Crea un archivo llamado <code>script.js</code>.</li>
+          <li>Enlaza tu JavaScript al final del <code>body</code> o con <code>defer</code>.</li>
+          <li>Resuelve los retos sin modificar el HTML inicial, salvo que el enunciado lo pida.</li>
+        </ol>
+        <p class="muted">No hay soluciones implementadas. Los botones y controles son elementos de práctica.</p>
+      </article>
+    </section>
+
+    <div class="layout">
+      <section class="workspace" id="escenario">
+        <article class="card" id="tarjeta-bienvenida">
+          <div class="section-heading"><h2>1. Cabecera y textos</h2><span class="tag">texto · estilos · clases</span></div>
+          <div class="demo-area" id="zona-bienvenida">
+            <h2 class="hero-title" id="titulo-principal">¡Bienvenidos al laboratorio DOM!</h2>
+            <p class="hero-copy" id="parrafo-intro">En esta página encontrarás diferentes elementos para practicar JavaScript. Hay palabras <strong id="palabra-clave">importantes</strong>, texto en <em>cursiva</em> y un <a id="enlace-documentacion" href="https://developer.mozilla.org/es/docs/Web/API/Document_Object_Model">enlace a la documentación</a>.</p>
+            <p id="texto-grupo">Grupo: <span id="nombre-grupo">Sin asignar</span></p>
+          </div>
+        </article>
+
+        <article class="card" id="tarjeta-perfil">
+          <div class="section-heading"><h2>2. Perfil de estudiante</h2><span class="tag">atributos · propiedades · dataset</span></div>
+          <div class="profile">
+            <div class="avatar" id="avatar-estudiante" title="Avatar del estudiante">🧑‍🎓</div>
+            <div><h3 id="nombre-estudiante">Alex García</h3><p class="muted" id="rol-estudiante">Estudiante de desarrollo web</p></div>
+          </div>
+          <p>Estado: <span class="status" id="estado-estudiante" data-estado="desconectado">Desconectado</span></p>
+          <p>Curso: <strong id="curso-estudiante">JavaScript inicial</strong></p>
+          <p><a id="enlace-perfil" href="#tarjeta-perfil">Ver ficha del estudiante</a></p>
+        </article>
+
+        <article class="card" id="tarjeta-tareas">
+          <div class="section-heading"><h2>3. Lista de tareas</h2><span class="tag">listas · nodos</span></div>
+          <p class="muted">Cada tarea es un elemento de lista con un nivel de prioridad.</p>
+          <ul id="lista-tareas">
+            <li data-prioridad="alta">Repasar los selectores del DOM</li>
+            <li data-prioridad="media">Practicar classList</li>
+            <li data-prioridad="baja">Crear elementos con JavaScript</li>
+            <li data-prioridad="alta">Comprender los eventos</li>
+            <li data-prioridad="media">Investigar la delegación de eventos</li>
+          </ul>
+          <div class="toolbar">
+            <input id="nueva-tarea" type="text" placeholder="Escribe una nueva tarea">
+            <button id="boton-anadir-tarea" type="button">Añadir tarea</button>
+            <button id="boton-borrar-ultima" type="button">Borrar última</button>
+          </div>
+        </article>
+
+        <article class="card" id="tarjeta-productos">
+          <div class="section-heading"><h2>4. Catálogo de productos</h2><span class="tag">tarjetas · filtros · arrays</span></div>
+          <div class="toolbar">
+            <label for="filtro-categoria">Categoría:</label>
+            <select id="filtro-categoria">
+              <option value="todas">Todas</option>
+              <option value="tecnologia">Tecnología</option>
+              <option value="papeleria">Papelería</option>
+              <option value="libros">Libros</option>
+            </select>
+            <input id="buscador-productos" type="search" placeholder="Buscar producto">
+          </div>
+          <div class="product-grid" id="catalogo-productos">
+            <article class="product" data-categoria="tecnologia" data-precio="59.90">
+              <div class="emoji">⌨️</div><h3>Teclado mecánico</h3><p class="price">59,90 €</p><p class="muted">Teclado para programar.</p><button type="button" class="boton-producto">Añadir al carrito</button>
+            </article>
+            <article class="product" data-categoria="papeleria" data-precio="4.50">
+              <div class="emoji">📓</div><h3>Cuaderno</h3><p class="price">4,50 €</p><p class="muted">Cuaderno de notas.</p><button type="button" class="boton-producto">Añadir al carrito</button>
+            </article>
+            <article class="product" data-categoria="tecnologia" data-precio="24">
+              <div class="emoji">🖱️</div><h3>Ratón inalámbrico</h3><p class="price">24,00 €</p><p class="muted">Ratón ergonómico.</p><button type="button" class="boton-producto">Añadir al carrito</button>
+            </article>
+            <article class="product" data-categoria="papeleria" data-precio="2.80">
+              <div class="emoji">✏️</div><h3>Pack de lápices</h3><p class="price">2,80 €</p><p class="muted">Material de escritura.</p><button type="button" class="boton-producto">Añadir al carrito</button>
+            </article>
+            <article class="product" data-categoria="libros" data-precio="32">
+              <div class="emoji">📘</div><h3>Manual de JavaScript</h3><p class="price">32,00 €</p><p class="muted">Guía de aprendizaje.</p><button type="button" class="boton-producto">Añadir al carrito</button>
+            </article>
+            <article class="product" data-categoria="tecnologia" data-precio="39">
+              <div class="emoji">🎧</div><h3>Auriculares</h3><p class="price">39,00 €</p><p class="muted">Auriculares inalámbricos.</p><button type="button" class="boton-producto">Añadir al carrito</button>
+            </article>
+          </div>
+        </article>
+
+        <article class="card" id="tarjeta-carrito">
+          <div class="section-heading"><h2>5. Carrito de compra</h2><span class="tag">relaciones entre componentes</span></div>
+          <p>Productos seleccionados: <strong id="numero-articulos">0</strong></p>
+          <ul id="lista-carrito"><li class="muted" id="carrito-vacio">El carrito está vacío.</li></ul>
+          <p>Subtotal: <strong id="subtotal-carrito">0,00 €</strong></p>
+          <p>Descuento: <strong id="descuento-carrito">0,00 €</strong></p>
+          <p>Total: <strong id="total-carrito">0,00 €</strong></p>
+          <button type="button" id="vaciar-carrito">Vaciar carrito</button>
+        </article>
+
+        <article class="card" id="tarjeta-galeria">
+          <div class="section-heading"><h2>6. Galería</h2><span class="tag">eventos · bubbling</span></div>
+          <p class="muted">Elementos de ejemplo para practicar eventos de ratón y delegación.</p>
+          <div class="gallery" id="galeria">
+            <button class="gallery-item" type="button" data-elemento="Bosque" aria-label="Bosque">🌲</button>
+            <button class="gallery-item" type="button" data-elemento="Mar" aria-label="Mar">🌊</button>
+            <button class="gallery-item" type="button" data-elemento="Volcán" aria-label="Volcán">🌋</button>
+            <button class="gallery-item" type="button" data-elemento="Flor" aria-label="Flor">🌻</button>
+            <button class="gallery-item" type="button" data-elemento="Luna" aria-label="Luna">🌙</button>
+            <button class="gallery-item" type="button" data-elemento="Sol" aria-label="Sol">☀️</button>
+            <button class="gallery-item" type="button" data-elemento="Planeta" aria-label="Planeta">🪐</button>
+            <button class="gallery-item" type="button" data-elemento="Nieve" aria-label="Nieve">❄️</button>
+          </div>
+          <p id="resultado-galeria">Todavía no has seleccionado ningún elemento.</p>
+        </article>
+
+        <article class="card" id="tarjeta-formulario">
+          <div class="section-heading"><h2>7. Formulario de inscripción</h2><span class="tag">submit · validación</span></div>
+          <form id="formulario-inscripcion">
+            <p><label for="campo-nombre">Nombre completo</label><br><input id="campo-nombre" name="nombre" type="text" placeholder="Nombre y apellidos" required></p>
+            <p><label for="campo-correo">Correo electrónico</label><br><input id="campo-correo" name="correo" type="email" placeholder="nombre@ejemplo.com" required></p>
+            <p><label for="campo-edad">Edad</label><br><input id="campo-edad" name="edad" type="number" min="14" max="99"></p>
+            <p><label for="campo-nivel">Nivel de JavaScript</label><br>
+              <select id="campo-nivel" name="nivel"><option value="">Selecciona un nivel</option><option>Principiante</option><option>Intermedio</option><option>Avanzado</option></select>
+            </p>
+            <fieldset>
+              <legend>Modalidad preferida</legend>
+              <label><input type="radio" name="modalidad" value="presencial"> Presencial</label>
+              <label><input type="radio" name="modalidad" value="online"> Online</label>
+              <label><input type="radio" name="modalidad" value="mixta"> Mixta</label>
+            </fieldset>
+            <p><label><input type="checkbox" id="acepta-condiciones"> Acepto las condiciones</label></p>
+            <p><label for="comentarios">Comentarios</label><br><textarea id="comentarios" name="comentarios" placeholder="Escribe aquí tus expectativas..."></textarea></p>
+            <button type="submit" id="enviar-formulario">Enviar inscripción</button>
+            <button type="reset" id="limpiar-formulario">Limpiar</button>
+          </form>
+          <p id="respuesta-formulario" aria-live="polite">Aquí aparecerá el resultado del formulario.</p>
+        </article>
+
+        <article class="card" id="tarjeta-controles">
+          <div class="section-heading"><h2>8. Controles interactivos</h2><span class="tag">input · change · teclado</span></div>
+          <p><label for="control-tamano">Tamaño de texto</label> <input id="control-tamano" type="range" min="12" max="40" value="18"></p>
+          <p><label for="texto-en-directo">Texto en directo</label><br><input id="texto-en-directo" type="text" placeholder="Escribe para probar el evento input"></p>
+          <p id="salida-en-directo">El texto escrito aparecerá aquí.</p>
+          <p><label><input type="checkbox" id="casilla-detalles"> Mostrar información adicional</label></p>
+          <div id="informacion-adicional" hidden class="demo-area">Este bloque empieza oculto. Puedes mostrarlo mediante JavaScript.</div>
+          <p><label for="selector-color">Color favorito</label>
+            <select id="selector-color"><option value="">Elige un color</option><option value="azul">Azul</option><option value="verde">Verde</option><option value="rojo">Rojo</option><option value="morado">Morado</option></select>
+          </p>
+        </article>
+
+        <article class="card" id="tarjeta-tabla">
+          <div class="section-heading"><h2>9. Tabla de calificaciones</h2><span class="tag">tablas · recorrido · cálculos</span></div>
+          <table id="tabla-calificaciones">
+            <thead><tr><th>Alumno/a</th><th>Actividad</th><th>Nota</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td>Lucía</td><td>Selectores</td><td class="nota">8.5</td><td><span class="badge">Superado</span></td></tr>
+              <tr><td>Mario</td><td>Eventos</td><td class="nota">6</td><td><span class="badge">Superado</span></td></tr>
+              <tr><td>Inés</td><td>Creación de nodos</td><td class="nota">4.5</td><td>Pendiente</td></tr>
+              <tr><td>Hugo</td><td>Formularios</td><td class="nota">9.2</td><td><span class="badge">Superado</span></td></tr>
+              <tr><td>Carla</td><td>Delegación</td><td class="nota">5</td><td><span class="badge">Superado</span></td></tr>
+            </tbody>
+          </table>
+          <p id="resumen-calificaciones">Resumen de calificaciones pendiente de calcular.</p>
+        </article>
+
+        <article class="card" id="tarjeta-notificaciones">
+          <div class="section-heading"><h2>10. Notificaciones</h2><span class="tag">temporización · creación · borrado</span></div>
+          <div id="zona-notificaciones" class="demo-area">
+            <p class="muted">Zona preparada para insertar mensajes de aviso.</p>
+          </div>
+        </article>
+
+        <article class="card" id="zona-dinamica-card">
+          <div class="section-heading"><h2>11. Zona de construcción dinámica</h2><span class="tag">createElement · fragmentos</span></div>
+          <p class="muted">Este contenedor está preparado para que construyas contenido desde cero.</p>
+          <div id="zona-dinamica" class="demo-area empty-zone"></div>
+        </article>
+
+        <article class="card" id="tarjeta-registro">
+          <div class="section-heading"><h2>12. Registro de actividad</h2><span class="tag">salida de depuración</span></div>
+          <ol id="registro-actividad"><li>La página se ha cargado.</li></ol>
+        </article>
+      </section>
+
+      <aside class="card" id="enunciados">
+        <div class="section-heading"><h2>Retos y ejercicios</h2><span class="tag">35 retos</span></div>
+        <p class="muted">Lee el enunciado y programa la solución en tu archivo JavaScript. No se proporciona código de resolución.</p>
+
+        <h3><span class="level easy">Nivel 1 · Básico</span></h3>
+        <div class="challenge-list">
+          <details class="exercise"><summary>01. Seleccionar elementos</summary><p>Selecciona el título principal, el párrafo introductorio y el nombre del estudiante. Muestra los tres elementos en la consola.</p></details>
+          <details class="exercise"><summary>02. Modificar contenido</summary><p>Cambia el título principal y el texto del párrafo introductorio. Modifica también el contenido de la palabra destacada. Utiliza la propiedad adecuada para no interpretar el texto como HTML.</p></details>
+          <details class="exercise"><summary>03. Cambiar estilos</summary><p>Modifica el color, el tamaño de fuente, el fondo y el borde de la tarjeta de bienvenida. Prueba tanto la propiedad <code>style</code> como las clases CSS.</p></details>
+          <details class="exercise"><summary>04. Gestionar clases</summary><p>Crea una clase CSS llamada <code>resaltado</code>. Añádela a varios elementos, quítala y alterna su presencia. Comprueba el resultado con <code>classList</code>.</p></details>
+          <details class="exercise"><summary>05. Atributos y propiedades</summary><p>Cambia el destino del enlace de documentación, añade un atributo <code>title</code> y modifica el atributo <code>alt</code> de una imagen que añadas a la página.</p></details>
+          <details class="exercise"><summary>06. Contar elementos</summary><p>Calcula cuántos elementos <code>li</code>, tarjetas de producto, botones y campos de formulario existen. Muestra los resultados por consola.</p></details>
+          <details class="exercise"><summary>07. Recorrer la lista</summary><p>Recorre las tareas y aplica un estilo diferente a las que tengan prioridad alta. Después muestra el texto de cada tarea en la consola.</p></details>
+          <details class="exercise"><summary>08. Mostrar y ocultar</summary><p>Oculta la tarjeta de perfil y vuelve a mostrarla. Repite el ejercicio usando una clase CSS en lugar de modificar directamente <code>display</code>.</p></details>
+          <details class="exercise"><summary>09. Leer formularios</summary><p>Lee el valor de cada campo del formulario y muéstralo en la consola. Distingue entre <code>value</code>, <code>checked</code> y el texto visible de una opción.</p></details>
+          <details class="exercise"><summary>10. Propiedades del documento</summary><p>Muestra en la consola el título del documento, la URL, el número de imágenes, el número de enlaces y la fecha actual.</p></details>
+        </div>
+
+        <h3><span class="level medium">Nivel 2 · Intermedio</span></h3>
+        <div class="challenge-list">
+          <details class="exercise"><summary>11. Añadir tareas</summary><p>Programa el botón de añadir tarea. Debe leer el campo, crear un nuevo <code>li</code>, insertarlo en la lista y limpiar el campo. No se permiten tareas vacías.</p></details>
+          <details class="exercise"><summary>12. Eliminar tareas</summary><p>Programa el botón de borrar última tarea. Controla el caso en que la lista esté vacía y muestra un mensaje informativo.</p></details>
+          <details class="exercise"><summary>13. Marcar tareas</summary><p>Al pulsar una tarea, debe alternar entre pendiente y completada. Utiliza una clase CSS para representar visualmente el estado.</p></details>
+          <details class="exercise"><summary>14. Insertar en posiciones</summary><p>Añade una tarea al principio de la lista. Después crea otro control para insertar una tarea en una posición elegida por el usuario.</p></details>
+          <details class="exercise"><summary>15. Eliminar por selección</summary><p>Permite seleccionar una tarea y eliminarla. Añade una confirmación antes de borrarla.</p></details>
+          <details class="exercise"><summary>16. Filtro por categoría</summary><p>Implementa el selector del catálogo. Al elegir una categoría, deben mostrarse únicamente los productos que pertenezcan a ella. La opción “Todas” debe recuperar el catálogo completo.</p></details>
+          <details class="exercise"><summary>17. Buscador de productos</summary><p>Implementa la búsqueda en tiempo real. El filtro debe ignorar mayúsculas y minúsculas y buscar por el nombre del producto.</p></details>
+          <details class="exercise"><summary>18. Galería con eventos</summary><p>Al pulsar una imagen o tarjeta de la galería, muestra su nombre en el párrafo inferior. Cambia también el borde del elemento seleccionado.</p></details>
+          <details class="exercise"><summary>19. Delegación de eventos</summary><p>Resuelve el ejercicio anterior utilizando un único listener en el contenedor de la galería. Identifica el botón pulsado con <code>event.target</code> o <code>closest()</code>.</p></details>
+          <details class="exercise"><summary>20. Validar formulario</summary><p>Evita el envío real del formulario. Comprueba que el nombre y el correo son válidos, que se ha elegido un nivel y que se han aceptado las condiciones. Muestra errores junto a los campos correspondientes.</p></details>
+          <details class="exercise"><summary>21. Eventos input y change</summary><p>Actualiza el tamaño de un texto al mover el rango. Muestra en directo lo que se escribe en el campo de texto y el color seleccionado.</p></details>
+          <details class="exercise"><summary>22. Calcular calificaciones</summary><p>Recorre las notas de la tabla y calcula la media, la nota máxima y la mínima. Actualiza el resumen situado debajo de la tabla.</p></details>
+        </div>
+
+        <h3><span class="level hard">Nivel 3 · Avanzado</span></h3>
+        <div class="challenge-list">
+          <details class="exercise"><summary>23. Carrito funcional</summary><p>Implementa los botones de los productos. Al añadir un producto, actualiza el número de artículos, la lista del carrito y el subtotal. Permite eliminar productos del carrito.</p></details>
+          <details class="exercise"><summary>24. Descuentos y totales</summary><p>Amplía el carrito: aplica un descuento del 10 % si el subtotal supera los 100 €. Actualiza descuento y total cada vez que cambie el carrito.</p></details>
+          <details class="exercise"><summary>25. Crear tarjetas desde datos</summary><p>Define un array de objetos con título, descripción, categoría e icono. Genera una tarjeta HTML por objeto dentro de <code>#zona-dinamica</code>.</p></details>
+          <details class="exercise"><summary>26. DocumentFragment</summary><p>Repite el ejercicio anterior utilizando <code>DocumentFragment</code> para preparar todos los nodos antes de insertarlos en el documento.</p></details>
+          <details class="exercise"><summary>27. Borrado delegado</summary><p>Añade un botón para borrar cada tarjeta generada. Gestiona todos los botones con un único listener en el contenedor, aunque las tarjetas se creen después de cargar la página.</p></details>
+          <details class="exercise"><summary>28. Editar nodos</summary><p>Incorpora a cada tarjeta un botón para editar su título y descripción. Permite guardar los cambios o cancelar la edición.</p></details>
+          <details class="exercise"><summary>29. Reordenar tareas</summary><p>Añade controles para mover tareas arriba y abajo. No permitas mover la primera hacia arriba ni la última hacia abajo.</p></details>
+          <details class="exercise"><summary>30. Persistencia con localStorage</summary><p>Guarda las tareas y su estado en <code>localStorage</code>. Al recargar la página, recupera los datos y reconstruye la lista. Incluye una opción para borrar los datos almacenados.</p></details>
+          <details class="exercise"><summary>31. MutationObserver</summary><p>Observa la zona dinámica con <code>MutationObserver</code>. Cada vez que se añada o elimine un nodo, registra qué tipo de cambio se ha producido.</p></details>
+          <details class="exercise"><summary>32. Temporizadores y notificaciones</summary><p>Crea una función que inserte una notificación en la zona correspondiente. La notificación debe desaparecer automáticamente después de unos segundos y también poder cerrarse manualmente.</p></details>
+          <details class="exercise"><summary>33. Eventos de teclado</summary><p>Permite añadir una tarea al pulsar Enter. Añade también una combinación de teclas para limpiar el campo de búsqueda. Evita interferir con la escritura normal en otros campos.</p></details>
+          <details class="exercise"><summary>34. Accesibilidad</summary><p>Mejora la interacción con teclado, añade estados de foco visibles, utiliza correctamente las regiones <code>aria-live</code> y asegúrate de que los mensajes de error sean comprensibles.</p></details>
+          <details class="exercise"><summary>35. Proyecto final: gestor de tareas</summary><p>Convierte la lista de tareas en una pequeña aplicación completa. Debe permitir añadir, editar, borrar, marcar como completadas, filtrar por estado, buscar por texto, mostrar contadores y guardar los datos en <code>localStorage</code>. Utiliza delegación de eventos y organiza el código en funciones.</p></details>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+  <footer>Laboratorio DOM · Material de prácticas de JavaScript · HTML y CSS preparados, funcionalidades pendientes.</footer>
+</body>
+</html>
