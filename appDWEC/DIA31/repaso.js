@@ -14,7 +14,7 @@ document.getElementById("palabra-clave").textContent="palabra importante cambiad
 
 /*03. Cambiar estilos
 Modifica el color, el tamaño de fuente, el fondo y el borde de la tarjeta de bienvenida. Prueba tanto la propiedad style como las clases CSS.*/
-document.getElementById("tarjeta-bienvenida").setAttribute("style", "background-color:red; font-size: 20px; color:white; border:solid blue 2px");
+document.getElementById("tarjeta-bienvenida").setAttribute("style", "background-color:red; font-size: 20px; color:green; border:solid blue 2px");
 
 /*04. Gestionar clases
 Crea una clase CSS llamada resaltado. Añádela a varios elementos, quítala y alterna su presencia. Comprueba el resultado con classList.*/
@@ -57,7 +57,7 @@ setTimeout(()=>{
 }, 3000)*/
 setInterval(()=>{
     document.getElementById("tarjeta-perfil").classList.toggle("desaparecer");
-}, 3000)
+}, 30000000)
 //document.getElementById("tarjeta-perfil").classList.remove("desaparecer");
 
 /*09. Leer formularios
@@ -83,3 +83,91 @@ let numeroEnlaces=document.querySelectorAll("a").length;
 console.log(numeroEnlaces);
 let fechaActual=new Date();
 console.log(fechaActual);
+
+/*11. Añadir tareas
+Programa el botón de añadir tarea. Debe leer el campo, crear un nuevo li, insertarlo en la lista y limpiar el campo. No se permiten tareas vacías.*/
+document.getElementById("boton-anadir-tarea").addEventListener("click", anadirTarea);
+function anadirTarea() {
+    let nuevaTarea=document.getElementById("nueva-tarea").value;
+    if (nuevaTarea!="") {
+        let tarea=document.createElement("li");
+        tarea.textContent=`${nuevaTarea}`;
+        document.getElementById("lista-tareas").appendChild(tarea);
+    }
+}
+
+/*12. Eliminar tareas
+Programa el botón de borrar última tarea. Controla el caso en que la lista esté vacía y muestra un mensaje informativo.*/
+document.getElementById("boton-borrar-ultima").addEventListener("click", borrarUltimaTarea);
+function borrarUltimaTarea() {
+    let ultimoLista=document.getElementById("lista-tareas").lastElementChild;
+    ultimoLista.remove();
+}
+
+/*13. Marcar tareas
+Al pulsar una tarea, debe alternar entre pendiente y completada. Utiliza una clase CSS para representar visualmente el estado.*/
+let elementosLista=document.getElementById("lista-tareas").querySelectorAll("li");
+
+elementosLista.forEach(li=>{
+    li.addEventListener("click", ()=>{
+        li.classList.toggle("completada");
+    })
+})
+
+
+/*14. Insertar en posiciones
+Añade una tarea al principio de la lista. Después crea otro control para insertar una tarea en una posición elegida por el usuario.*/
+let boton=document.createElement("button");
+boton.textContent="texto-posicion";
+boton.id="anadir-posicion";
+document.getElementsByClassName("toolbar")[0].appendChild(boton);
+document.getElementById("anadir-posicion").addEventListener("click", anadirEnPosicion);
+function anadirEnPosicion() {
+    let nuevaTarea=document.getElementById("nueva-tarea").value;
+    if (nuevaTarea!="") {
+        let tarea=document.createElement("li");
+        let textoTarea=nuevaTarea.split("-")[0];
+        let posicion=nuevaTarea.split("-")[1]-1;
+        let referencia=document.getElementById("lista-tareas").children[posicion]||null;
+        tarea.textContent=`${textoTarea}`;
+        document.getElementById("lista-tareas").insertBefore(tarea, referencia);
+    }
+}
+
+/*15. Eliminar por selección
+Permite seleccionar una tarea y eliminarla. Añade una confirmación antes de borrarla.*/
+
+
+
+/*23. Carrito funcional
+Implementa los botones de los productos. Al añadir un producto, actualiza el número de artículos, la lista del carrito y el subtotal. 
+Permite eliminar productos del carrito.*/
+let listaProducto=[...document.getElementsByClassName("product")];
+let listaCarrito=[];
+if (localStorage.getItem("listaCarrito")) {
+    listaCarrito=JSON.parse(localStorage.getItem("listaCarrito"));
+}
+listaProducto.forEach(producto=>{
+    producto.getElementsByTagName("button")[0].addEventListener("click", ()=>{
+        listaCarrito.push({
+            "nombre": producto.getElementsByTagName("h3")[0].textContent,
+            "precio": producto.getAttribute("data-precio")
+    })
+    localStorage.setItem("listaCarrito", JSON.stringify(listaCarrito));
+    });
+})
+
+let subtotal=0;
+let numeroProductos=0;
+let carrito=document.getElementById("lista-carrito");
+document.getElementById("carrito-vacio").remove();
+JSON.parse(localStorage.getItem("listaCarrito")).forEach(producto=>{
+    numeroProductos++;
+    subtotal+=parseFloat(producto.precio);
+    let prod=document.createElement("li");
+    prod.textContent=producto.nombre;
+    carrito.appendChild(prod);
+})
+
+document.getElementById("numero-articulos").textContent=numeroProductos;
+document.getElementById("subtotal-carrito").textContent=subtotal+"€";
