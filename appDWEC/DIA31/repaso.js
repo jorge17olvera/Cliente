@@ -136,6 +136,121 @@ function anadirEnPosicion() {
 
 /*15. Eliminar por selección
 Permite seleccionar una tarea y eliminarla. Añade una confirmación antes de borrarla.*/
+elementosLista.forEach(li=>{
+    li.addEventListener("dblclick", ()=>{
+        let confirmacion=confirm("Seguro que quieres borrar?",li.textContent)
+        if (confirmacion) {
+            li.remove();
+        }
+    })
+})
+
+/*16. Filtro por categoría
+Implementa el selector del catálogo. Al elegir una categoría, deben mostrarse únicamente los productos que pertenezcan a ella. 
+La opción “Todas” debe recuperar el catálogo completo.*/
+document.getElementById("filtro-categoria").addEventListener("change", filtrarProductos);
+function filtrarProductos(evento) {
+    let categoria=evento.target.value;
+    let listaProductos=[...document.getElementsByClassName("product")];
+    listaProductos.forEach(producto=>{
+        if (categoria=="todas"||producto.getAttribute("data-categoria")==categoria) {
+            producto.style.display="block";
+        }else{
+            producto.style.display="none";
+        }
+    })
+}
+
+/*17. Buscador de productos
+Implementa la búsqueda en tiempo real. El filtro debe ignorar mayúsculas y minúsculas y buscar por el nombre del producto.*/
+document.getElementById("buscador-productos").addEventListener("keyup", buscarProducto);
+function buscarProducto(evento) {
+    let textoBusqueda=evento.target.value.toLowerCase();
+    let listaProductos=[...document.getElementsByClassName("product")];
+    listaProductos.forEach(producto=>{
+        let nombreProducto=producto.getElementsByTagName("h3")[0].textContent.toLowerCase();
+        if (nombreProducto.includes(textoBusqueda)) {
+            producto.style.display="block"
+        }else{
+            producto.style.display="none"
+        }
+    })
+}
+
+/*18. Galería con eventos
+Al pulsar una imagen o tarjeta de la galería, muestra su nombre en el párrafo inferior. Cambia también el borde del elemento seleccionado.*/
+let listaGaleria=[...document.getElementsByClassName("gallery-item")];
+listaGaleria.forEach(foto=>{
+    foto.addEventListener("click", ()=>{
+        listaGaleria.forEach(foto=>foto.classList.remove("fotoSeleccionada"));
+        let nombreFoto=foto.getAttribute("data-elemento");
+        document.getElementById("resultado-galeria").textContent=nombreFoto;
+        foto.classList.add("fotoSeleccionada")
+    });
+})
+/*19. Delegación de eventos
+Resuelve el ejercicio anterior utilizando un único listener en el contenedor de la galería. Identifica el botón pulsado con event.target o closest().*/
+//Lo he hecho en el 18
+
+
+/*20. Validar formulario
+Evita el envío real del formulario. Comprueba que el nombre y el correo son válidos, que se ha elegido un nivel y que se han aceptado las condiciones.
+Muestra errores junto a los campos correspondientes.*/
+document.getElementById("enviar-formulario").addEventListener("click", validarFormulario);
+function validarFormulario(evento) {
+    borrarErrores()
+    let errores=false;
+    let mendajeError="<p class='error' style='color:red;'>Error</p>";
+    let cajaNombre=document.getElementById("campo-nombre");
+    if (cajaNombre.value==""||!/^a-zA-Z$/.test(cajaNombre.value)) {
+        errores=true;
+        cajaNombre.insertAdjacentHTML("afterend", mendajeError);
+    }
+
+    let cajaCorreo=document.getElementById("campo-correo")
+    if (cajaCorreo.value=="") {
+        errores=true;
+        cajaCorreo.insertAdjacentHTML("afterend", mendajeError);
+    }
+
+    let selectNivel=document.getElementById("campo-nivel")
+    if(selectNivel.value==""){
+        errores=true;
+        selectNivel.insertAdjacentHTML("afterend", mendajeError)
+    }
+
+    let boxCondiciones=document.getElementById("acepta-condiciones");
+    if (!boxCondiciones.checked) {
+        errores=true
+        boxCondiciones.insertAdjacentHTML("afterend", "<p class='error' style='color:red;'>Acepta</p>")
+    }
+
+    if (errores) {
+        evento.preventDefault();
+    }
+}
+
+function borrarErrores() {
+    let listaErrores=[...document.getElementsByClassName("error")]
+    listaErrores.forEach(error=>error.remove())
+}
+
+
+/*21. Eventos input y change
+Actualiza el tamaño de un texto al mover el rango. Muestra en directo lo que se escribe en el campo de texto y el color seleccionado.*/
+document.getElementById("control-tamano").addEventListener("change", actualizarTexto);
+document.getElementById("texto-en-directo").addEventListener("keyup", actualizarTexto);
+document.getElementById("selector-color").addEventListener("change", actualizarTexto)
+function actualizarTexto(evento) {
+    let tamano=document.getElementById("control-tamano").value
+    document.getElementById("salida-en-directo").style.fontSize=tamano+'px';
+
+    let textoEscrito=document.getElementById("texto-en-directo").value;
+    document.getElementById("salida-en-directo").textContent=textoEscrito;
+
+    let color=document.getElementById("selector-color").value
+    document.getElementById("salida-en-directo").style.color=color
+}
 
 
 

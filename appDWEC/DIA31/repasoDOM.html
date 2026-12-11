@@ -125,6 +125,10 @@
       color: green;
     }
 
+    .fotoSeleccionada{
+      border: red solid 7px;
+    }
+
     @media (max-width: 850px) { .intro, .layout { grid-template-columns: 1fr; } }
     @media (max-width: 520px) { .product-grid { grid-template-columns: repeat(2, 1fr); } .gallery { grid-template-columns: repeat(3, 1fr); } }
   </style>
@@ -287,7 +291,7 @@
           <p><label><input type="checkbox" id="casilla-detalles"> Mostrar información adicional</label></p>
           <div id="informacion-adicional" hidden class="demo-area">Este bloque empieza oculto. Puedes mostrarlo mediante JavaScript.</div>
           <p><label for="selector-color">Color favorito</label>
-            <select id="selector-color"><option value="">Elige un color</option><option value="azul">Azul</option><option value="verde">Verde</option><option value="rojo">Rojo</option><option value="morado">Morado</option></select>
+            <select id="selector-color"><option value="black">Elige un color</option><option value="blue">Azul</option><option value="green">Verde</option><option value="red">Rojo</option><option value="purple">Morado</option></select>
           </p>
         </article>
 
