@@ -253,6 +253,29 @@ function actualizarTexto(evento) {
 }
 
 
+/*22. Calcular calificaciones
+Recorre las notas de la tabla y calcula la media, la nota máxima y la mínima. Actualiza el resumen situado debajo de la tabla.*/
+let tabla=document.getElementById("tabla-calificaciones");
+let listaNotas=[...document.getElementsByClassName("nota")];
+let numeroNotas=0;
+let media=0;
+let notaMax=0;
+let notaMin=10;
+listaNotas.forEach(nota=>{
+    let notaNumero=Number.parseFloat(nota.textContent);
+    numeroNotas++
+    media+=notaNumero
+    if (notaNumero>notaMax) {
+        notaMax=notaNumero
+    }
+    if (notaNumero<notaMin) {
+        notaMin=notaNumero
+    }
+})
+media=Math.round((media/numeroNotas)*100)/100;
+document.getElementById("resumen-calificaciones").textContent=`Nota media: ${media}, Nota maxima: ${notaMax}, Nota minima: ${notaMin}`;
+
+
 
 /*23. Carrito funcional
 Implementa los botones de los productos. Al añadir un producto, actualiza el número de artículos, la lista del carrito y el subtotal. 
@@ -278,7 +301,7 @@ let carrito=document.getElementById("lista-carrito");
 document.getElementById("carrito-vacio").remove();
 JSON.parse(localStorage.getItem("listaCarrito")).forEach(producto=>{
     numeroProductos++;
-    subtotal+=parseFloat(producto.precio);
+    subtotal+=Number.parseFloat(producto.precio);
     let prod=document.createElement("li");
     prod.textContent=producto.nombre;
     carrito.appendChild(prod);
