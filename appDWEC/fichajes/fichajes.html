@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fichajes</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="js/fichajes.js"></script>
+</head>
+<body>
+  <menu-app></menu-app>
+  <main>
+    <h1>Fichajes</h1>
+    <button id="nuevo">Añadir fichaje</button>
+    <select id="empleado"><option value="">Todos los empleados</option></select>
+    <input type="date" id="fecha">
+    <button id="porFecha">Ordenar por fecha</button>
+    <button id="porHoras">Ordenar por horas</button>
+    <table>
+      <thead><tr><th>Empleado</th><th>Fecha</th><th>Entrada</th><th>Salida</th><th>Horas</th><th>Observaciones</th><th></th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </main>
+</body>
+</html>

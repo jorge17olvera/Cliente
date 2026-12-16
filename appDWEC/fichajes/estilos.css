@@ -1,0 +1,9 @@
+body { font-family: Arial, sans-serif; margin: 0; }
+main { padding: 20px; }
+nav { background: #234; padding: 12px 20px; }
+nav a { color: white; margin-right: 16px; }
+label { display: block; margin-bottom: 10px; }
+table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+th, td { border: 1px solid #ccc; padding: 6px; text-align: left; }
+#reloj { font-size: 40px; }
+.error { color: red; }

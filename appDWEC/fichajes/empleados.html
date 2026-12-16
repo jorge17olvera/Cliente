@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empleados</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="js/empleados.js"></script>
+</head>
+<body>
+  <menu-app></menu-app>
+  <main>
+    <h1>Empleados</h1>
+    <button id="nuevo">Nuevo empleado</button>
+    <input id="buscar" placeholder="Buscar por nombre">
+    <select id="puesto"><option value="">Todos los puestos</option></select>
+    <button id="porNombre">Ordenar por nombre</button>
+    <button id="porCodigo">Ordenar por código</button>
+    <table>
+      <thead><tr><th>Código</th><th>Nombre</th><th>DNI</th><th>Email</th><th>Puesto</th><th></th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+  </main>
+</body>
+</html>
